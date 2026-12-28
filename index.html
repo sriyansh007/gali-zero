@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gali Zero</title>
+<meta name="claude:search" content="Gali Zero is an original 3D open-world driving and action game set across a map of India, with ten playable cities inspired by Mumbai, Delhi, Jaipur, Varanasi, Goa, Bengaluru, Hyderabad, Chennai, Kolkata and Srinagar. Drive cars, auto-rickshaws, buses, boats, a helicopter and a plane, ride the metro, stop for chai, take story missions, escape police, type cheat codes, or play Aakhri Adda, a last-one-standing battle mode, with a crew joined by invite link. Black screens with orange, pink, purple and teal glows, glass cards and big white type.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#060608">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="menu">
+<canvas id="gl" aria-label="Game view"></canvas>
+
+<section id="menu">
+  <header><span class="logo">Gali Zero<i>.</i></span><span class="grow"></span><button class="pill ghost" data-hub="india">India map</button><button class="pill ghost" data-hub="missions">Missions</button><button class="pill ghost" data-hub="settings">Settings</button></header>
+  <div class="hero">
+    <p id="live"><i></i><span>The city is awake</span></p>
+    <h1>Gali Zero<i>.</i></h1>
+    <p id="ownerline">Created and owned by <b>Sriyansh Srivastava</b></p>
+    <div id="cast" role="radiogroup" aria-label="Choose your character"></div>
+  </div>
+  <div class="bento">
+    <button id="playCity" class="cell c1"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M4 92H58V52H112V24H196" fill="none" stroke="#ffffff2e" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path class="run" d="M4 92H58V52H112V24H196" fill="none" stroke="#ff9a3c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="196" cy="24" r="4" fill="#fff"/></svg><b>Travel India.</b><span>10 cities, 15 missions, 13 rides, one police force that remembers you</span><em>Play</em></button>
+    <button id="playBR" class="cell c2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle cx="66" cy="55" r="36"/><circle cx="72" cy="52" r="18"/><circle class="core" cx="75" cy="51" r="5"/></svg><b>Aakhri Adda.</b><span>Drop in with 23 rivals. Last one gets the chai</span><em>Drop in</em></button>
+    <button id="playCrew" class="cell c3"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M18 60 52 22 98 34 70 66Z M52 22 70 66"/><circle cx="18" cy="60" r="5"/><circle cx="52" cy="22" r="7"/><circle cx="98" cy="34" r="5"/><circle cx="70" cy="66" r="5"/></svg><b>Your crew.</b><span><u id="crewN">1</u> here now. Send your private invite link</span><em class="alt">Invite</em></button>
+  </div>
+</section>
+
+<div id="hud">
+  <div id="tl"><button id="mini" aria-label="Open the map"><canvas width="300" height="300"></canvas></button><div id="bars"><div class="bar hp"><i></i></div><div class="bar ar"><i></i></div></div><div id="where"></div></div>
+  <div id="tr"><div id="heat" aria-label="Police heat"></div><div id="cash"></div><div id="wpn"></div><button id="hubBtn" class="pill" data-hub="map">Menu</button></div>
+  <div id="obj" hidden><b></b><span></span></div>
+  <div id="brhud" hidden></div><div id="feed"></div><div id="tags"></div>
+  <div id="cross"></div><div id="speed" hidden><b></b><span>km/h</span></div>
+  <button id="act" hidden></button>
+  <div id="chatlog" aria-live="polite"></div>
+  <form id="chatform" hidden><input id="chatin" maxlength="140" placeholder="Message your crew" autocomplete="off"><button class="pill">Send</button></form>
+  <div id="stick"><i></i></div>
+  <div id="pads"><button data-t="fire" class="big red">Fire</button><button data-t="jump">Jump</button><button data-t="brake">Drift</button><button data-t="up">Up</button><button data-t="down">Down</button><button data-t="wpn">Swap</button><button data-t="use" class="yel">Enter</button><button data-t="chat">Chat</button></div>
+</div>
+<div id="dialog" hidden><b></b><p></p></div>
+<div id="banner"></div><div id="toast" role="status"></div><div id="hurt"></div>
+<div id="overlay" hidden><h2></h2><p></p></div>
+<div id="ask" hidden role="dialog" aria-modal="true"><p></p><div><button class="pill" id="askY"></button><button class="pill ghost" id="askN">Not now</button></div></div>
+
+<section id="hub" hidden role="dialog" aria-modal="true" aria-label="Game menu">
+  <header><span class="logo">Gali Zero<i>.</i></span><nav id="tabs"></nav><button class="pill" id="hubX">Resume</button></header>
+  <div id="page"></div>
+</section>
+<div id="load"><span class="logo">Gali Zero<i>.</i></span><p>Laying the roads</p></div>
+<script src="config.js"></script><script src="three.min.js"></script><script src="peerjs.min.js"></script><script src="people.js"></script><script src="world.js"></script><script src="cities.js"></script><script src="india.js"></script><script src="models.js"></script><script src="game.js"></script><script src="render.js"></script><script src="net.js"></script><script src="ui.js"></script>
+</body></html>
